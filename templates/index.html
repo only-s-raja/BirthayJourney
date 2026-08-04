@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>🎂 Birthday Journey 🎂</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    </head>
+
+    <body>
+        <div id="loading-screen">
+            <div class="spinner"></div>
+            <h2>Loading Memories...📜 Please Wait 🫸</h2>
+        </div>
+
+        <div id="welcome-screen" class="scene-container">
+            <div class="welcome-card">
+                <div class="cake-icon">🎂</div>
+                <h1 class="main-title">❤️🎂❤️WISH YOU🎉 VERY HAPPY HAPPY😊 BIRTHDAY MY FRIEND SANNI JI❤️🎂❤️</h1>
+                <p class="sub-title">Buddy, Thank You For Being By My Side Since 2K23📂
+                    <br>No Matter How Little Time We Have Or How Far Apart We Are, We Will Be Friends -> Forever, Ever & Ever... 💫💫💫</p>
+                <p class="click-hint">Click below to unlock the magic 👇</p>
+                <button id="start-btn" class="action-btn">Let's Start The Celebration 🚀🎉</button>
+            </div>
+        </div>
+
+        <div id="celebration-screen" class="scene-container hidden">
+            <canvas id="celebration-canvas"></canvas>
+            
+            <div id="memory-gallery" class="gallery-wrapper">
+                
+                <div class="dashboard-layout">
+                    
+                    <div class="center-spotlight">
+                        <img class="birthday-boy-face" src="{{ url_for('static', filename='images/birthday_boy.jpg') }}" alt="Sanni Ji">  
+                        <h2 class="happy-birthday-text">Happy Birthday Ladle 🎉✨</h2>
+                        <h3 class="gallery-title">✨ Unlock All Boxe's In Sequentially Before Moving To The Next Step ✨</h3>
+                    </div>
+
+                    <div class="cards-container">
+                        {% for i in range(1, 16) %}
+                        <div class="memory-card" data-id="{{ i }}" onclick="openMemoryModel(this)">
+                            <div class="card-inside">
+                                <span class="lock-icon" id="lock-{{ i }}">🔒</span>
+                                <p>Memory #{{ i }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <button id="gallery-next-btn" class="action-btn hidden" style="margin-top: 30px; position: relative; z-index: 20;">Let's cut the Cake 🎂</button>
+            </div>
+
+            <div id="memory-modal" class="modal-backdrop hidden">
+                <div class="modal-content">
+                    <span class="close-modal-btn" onclick="closeMemoryModal()">&times;</span>
+                    <img id="modal-img" src="" alt="Memory Image">
+                    <video id="modal-video" controls class="hidden" style="width: 100%; border-radius: 10px; margin-bottom: 15px; max-height: 350px;"></video>
+                    <p id="modal-text"></p>
+                </div>
+            </div>
+
+            <div id="cake-cutting-zone" class="cake-zone-wrapper hidden">
+                <h2 class="cake-title">❤️ Let's Make This Moment Unforgettable ❤️ => <br>🍰 It's Time To Kill The Cake 🍰</h2>
+                
+                <div class="cake-container">
+                    <div class="virtual-cake" id="main-cake">
+                        <div class="candle" id="cake-candle">🔥🔥🔥</div>
+                        <div class="cake-layer layer-top"></div>
+                        <div class="cake-layer layer-bottom"></div>
+                    </div>
+                </div>
+                <p class="action-instruction">Blow The Candle And Click Below To Kill The Cake! 🔪</p>
+                <button id="cut-cake-btn" class="action-btn">Kill The Cake 🔪🔪</button>
+            </div>
+        </div>
+
+            <div id="final-surprise-zone" class="surprise-zone-wrapper hidden">
+                <div class="surprise-card">
+                    <div class="gift-icon">🎁</div>
+                    <h2 class="surprise-title">List of my complaints against you... 📜</h2>
+                    
+                    <div class="final-photo-frame">
+                        <img class="friendship-pic" src="{{ url_for('static', filename='images/m14.jpg') }}" alt="Written Note">
+                    </div>
+
+                    <p class="written-by-text">"Written By Me"</p>
+
+
+                    <button id="surprise-next-btn" onclick="startQuizScene()" class="action-btn next-step-btn">Move To Next Step ➡️</button>
+                </div>
+            </div>
+
+            <div id="quiz-zone" class="surprise-zone-wrapper hidden">
+                <div class="quiz-card">
+                    <div class="quid-header">
+                        <span class="quiz-badge">IQ Test 🧠</span>
+                        <h2 id="quiz-question" class="quiz-question-test">🫷 Question Loading...🔃</h2>
+                    </div>
+
+                    <div id="quiz-options-container" class="options-grid"></div>
+
+                    <div class="quiz-footer">
+                        <span id="quiz-progress">Question 1 of 3</span>
+                        <span id="quiz-score">Score: 0</span>
+                    </div>
+
+                    <button id="quiz-next-btn" class="action-btn hidden" style="margin-top: 20px;">Move To Final Score🏆🏆🏆</button>
+                </div>
+            </div>
+
+            <div id="final-thankyou-zone" class="surprise-zone-wrapper hidden">
+                <div class="thankyou-card">
+                    <div class="sparkle-icon">✨ 💖 ✨</div>
+                    <h1 class="grand-wishes">Once Again,<br>Happy Birthday Sanni Ji! 🎂🎉</h1>
+                    
+                    <p class="thankyou-text">
+                        Thank you for being such an amazing friend! <br>
+                        May your life be full of success, laughter, and endless happiness. 🚀✨ <br>
+                        Chalo Ab Party Do...
+                    </p>
+
+                    <div class="developer-credit">
+                        <p>Designed & Developed with ❤️ by</p>
+                        <h3>🌟 Only, S. Raja 🌟</h3>
+                    </div>
+                </div>
+            </div>
+            
+        <audio id="birthday-song-1">
+            <source src="{{ url_for('static', filename='audio/birthday.mp4') }}" type="audio/mp4">
+        </audio>
+        <audio id="birthday-song-2">
+            <source src="{{ url_for('static', filename='audio/birthday2.mp4') }}" type="audio/mp4">
+        </audio>
+        <audio id="birthday-song-3">
+            <source src="{{ url_for('static', filename='audio/birthday3.mp4') }}" type="audio/mp4">
+        </audio>
+
+        <script src="{{url_for('static', filename='js/script.js')}}"></script>
+    </body>
+
+</html>
